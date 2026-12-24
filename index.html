@@ -432,6 +432,14 @@ html[lang="es"] [data-es]:not([data-en]){display:revert}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}60%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.heart{animation:none}}
 </style>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/install.js" defer></script>
+<script src="/lead-send.js" defer></script>
+<meta property="og:image" content="https://shorttermrentalscostarica.com/og-card.jpg">
+<style id="cfix">.foot-brand .brand b{color:#ff7a55}</style>
 </head>
 <body>
 <!-- ===================== NAV ===================== -->
@@ -684,6 +692,7 @@ html[lang="es"] [data-es]:not([data-en]){display:revert}
       <span><span data-en="Powered by" data-es="Desarrollado por">Powered by</span> <a href="https://eyetoad.com" rel="nofollow noopener">Eye To Ad Media</a></span>
     </div>
   </div>
+<div class="site-util" style="padding:14px 16px;text-align:center;font-size:14px;line-height:1.6"><a style="color:inherit;text-decoration:underline;display:inline-block;padding:8px 6px" href="/accessibility/">Accessibility</a></div>
 </footer>
 <script>
 (function(){
@@ -773,7 +782,7 @@ html[lang="es"] [data-es]:not([data-en]){display:revert}
 })();
 </script>
 <script>
-/* lead form + email: FormSubmit AJAX, address assembled at runtime */
+/* lead form + email: sends to our own lead server */
 (function(){
 var ES={wait:'Dale un momento al formulario y vuelve a enviarlo.',req:'Completa los campos obligatorios.',go:'Enviando…',ok:'Enviado. Te responderemos en breve.',err:'No se pudo enviar. Llama al 1-800-481-8638.'},EN={wait:'Give the form a moment, then send again.',req:'Please fill in the required fields.',go:'Sending…',ok:"Sent. We'll get back to you shortly.",err:'That did not go through. Please call 1-800-481-8638.'};
 function M(k){return ((document.documentElement.lang||'').indexOf('es')===0?ES:EN)[k];}
@@ -788,7 +797,7 @@ var hp=f.querySelector('[name="_honey"]');if(hp&&hp.value)return;
 if(Date.now()-t0<3500){say(M('wait'));return;}
 var rq=f.querySelectorAll('[required]');for(var n=0;n<rq.length;n++){var r=rq[n];if((r.type==='checkbox'&&!r.checked)||!String(r.value||'').trim()){say(M('req'));r.focus();return;}}
 var b=f.querySelector('[type="submit"]');if(b)b.disabled=true;say(M('go'));
-fetch('https://formsubmit.co/ajax/'+addr(f),{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)})
+fetch('https://clients.eyetoad.com/lead/send.php',{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)})
 .then(function(r){if(!r.ok)throw 0;return r.json();})
 .then(function(d){if(d&&String(d.success)==='false')throw 0;say(M('ok'));f.reset();})
 .catch(function(){say(M('err'));})
